@@ -418,6 +418,7 @@ function renderSquarePlayerHtml(compact_engine_source, engine_size_kb) {
     <h1>tokiko</h1>
     <span class="tag">KUDA · Virtual Vocal Organ</span>
     <span class="stat-chip">${engine_size_kb}KB · 0B</span>
+    <button id="saveBtn" class="mini-btn" type="button" title="Download synthesized WAV">Save WAV</button>
     <a class="gh-link" href="${GITHUB_REPOSITORY_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
   </header>
 
@@ -622,6 +623,7 @@ const wave_hud_element = document.getElementById("waveHud");
 const autoplay_pill_element = document.getElementById("autoPill");
 const synth_status_element = document.getElementById("synthStat");
 const seed_button_element = document.getElementById("seedBtn");
+const save_button_element = document.getElementById("saveBtn");
 const pitch_slider_element = document.getElementById("slHz");
 const breath_slider_element = document.getElementById("slBreath");
 const rate_slider_element = document.getElementById("slRate");
@@ -1075,6 +1077,23 @@ seed_button_element.addEventListener("click", () => {
   startPlayback();
 });
 
+if (save_button_element) {
+  save_button_element.addEventListener("click", () => {
+    const synthesis_bundle = synthesizeIfNeeded();
+    const wav_blob = new Blob([synthesis_bundle.res.wav], { type: "audio/wav" });
+    const blob_url = URL.createObjectURL(wav_blob);
+    const download_anchor = document.createElement("a");
+    download_anchor.href = blob_url;
+    download_anchor.download = "tokiko_" + player_state.current_lang + "_" + player_state.current_preset + "_" + player_state.current_seed + ".wav";
+    document.body.appendChild(download_anchor);
+    download_anchor.click();
+    download_anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(blob_url), 1000);
+    save_button_element.textContent = "Saved";
+    setTimeout(() => { save_button_element.textContent = "Save WAV"; }, 1800);
+  });
+}
+
 window.addEventListener("message", (message_event) => {
   if (!message_event.data || message_event.data.type !== "tokiko:getWav" || !message_event.source) return;
   const synthesis_bundle = synthesizeIfNeeded();
@@ -1262,7 +1281,7 @@ function renderSharePageHtml(engine_size_kb) {
 <main class="wrap">
   <iframe id="playerFrame" class="player-frame" src="./player.html?v=${PLAYER_REVISION}" title="tokiko / KUDA ${PLAYER_VERSION} Square Live Player"
     allow="autoplay"
-    sandbox="allow-popups allow-same-origin allow-scripts allow-presentation"></iframe>
+    sandbox="allow-popups allow-same-origin allow-scripts allow-presentation allow-downloads"></iframe>
 
   <div class="actions">
     <button id="wavOutBtn" class="btn" type="button">Save WAV</button>
