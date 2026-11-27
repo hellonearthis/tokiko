@@ -10,8 +10,8 @@ const REPOSITORY_ROOT_DIRECTORY = path.resolve(CURRENT_SCRIPT_DIRECTORY, "..");
 const PLAYER_VERSION = "v0.1.3";
 const PLAYER_REVISION = "v0.1.3";
 const VERSION_RELEASE_NOTE = "New Zealand English (en-nz) + Japanese dual-language vocal tract synthesis + JA/EN-NZ toggle";
-const GITHUB_PAGES_BASE_URL = "https://poidowl.github.io/tokiko";
-const GITHUB_REPOSITORY_URL = "https://github.com/poidowl/tokiko";
+const GITHUB_PAGES_BASE_URL = "https://hellonearthis.github.io/tokiko";
+const GITHUB_REPOSITORY_URL = "https://github.com/hellonearthis/tokiko/tree/feat/nze-modular-pure-js";
 const ENGINE_MODULE_FILES_ARRAY = Object.freeze([
   "vocal_tract_geometry.mjs",
   "japanese_phonology.mjs",
@@ -1151,10 +1151,10 @@ function renderSharePageHtml(engine_size_kb) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="tokiko (KUDA ${PLAYER_VERSION}) — ${engine_size_kb}KB, 0B weights, zero-dependency pure JS 4-branch Kelly-Lochbaum physical vocal tract synthesizer. Speaks Japanese live in an X square card.">
+<meta name="description" content="tokiko (KUDA ${PLAYER_VERSION}) — ${engine_size_kb}KB, 0B weights, zero-dependency pure JS 4-branch Kelly-Lochbaum physical vocal tract synthesizer. Speaks Japanese & New Zealand English live in an X square card.">
 <meta name="twitter:card" content="player">
 <meta name="twitter:title" content="tokiko / KUDA ${PLAYER_VERSION} — ${engine_size_kb}KB, 0B-Weights Virtual Vocal Organ (Pure JS)">
-<meta name="twitter:description" content="0 bytes of recordings, no trained models. A pure JS virtual vocal organ speaking Japanese from a 4-branch Kelly-Lochbaum waveguide (oral 31 + nasal 23 + sinus 10 + piriform 3). Play and animate the vocal tract right on the card.">
+<meta name="twitter:description" content="0 bytes of recordings, no trained models. A pure JS virtual vocal organ speaking Japanese & New Zealand English from a 4-branch Kelly-Lochbaum waveguide (oral 31 + nasal 23 + sinus 10 + piriform 3). Play and animate the vocal tract right on the card.">
 <meta name="twitter:image" content="${GITHUB_PAGES_BASE_URL}/assets/tokiko_square.jpg">
 <meta name="twitter:player" content="${GITHUB_PAGES_BASE_URL}/player.html?v=${PLAYER_REVISION}">
 <meta name="twitter:player:width" content="480">
@@ -1162,11 +1162,11 @@ function renderSharePageHtml(engine_size_kb) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${GITHUB_PAGES_BASE_URL}/">
 <meta property="og:title" content="tokiko / KUDA ${PLAYER_VERSION} — ${engine_size_kb}KB, 0B-Weights Virtual Vocal Organ (Pure JS)">
-<meta property="og:description" content="0 bytes of recordings, no trained models. A pure JS virtual vocal organ speaking Japanese from a 4-branch vocal tract waveguide.">
+<meta property="og:description" content="0 bytes of recordings, no trained models. A pure JS virtual vocal organ speaking Japanese & New Zealand English from a 4-branch vocal tract waveguide.">
 <meta property="og:image" content="${GITHUB_PAGES_BASE_URL}/assets/tokiko_square.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<title>tokiko / KUDA ${PLAYER_VERSION} — Virtual Vocal Organ | poidowl/tokiko</title>
+<title>tokiko / KUDA ${PLAYER_VERSION} — Virtual Vocal Organ | hellonearthis/tokiko</title>
 <style>
   :root {
     --bg: #080a0d;
