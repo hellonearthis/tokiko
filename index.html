@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="tokiko (KUDA v0.1.2) — 68KB・重み0B・依存ゼロの純JS 4分岐ケリー・ロックバウム物理声道管シンセサイザ。Xの正方形カード上でそのまま日本語を喋ります。">
+<meta name="description" content="tokiko (KUDA v0.1.3) — 173KB, 0B weights, zero-dependency pure JS 4-branch Kelly-Lochbaum physical vocal tract synthesizer. Speaks Japanese live in an X square card.">
 <meta name="twitter:card" content="player">
-<meta name="twitter:title" content="tokiko / KUDA v0.1.2 — 68KB・重み0Bの仮想発声器官（純JS）">
-<meta name="twitter:description" content="録音0Byte・学習モデルなし。4分岐ケリー・ロックバウム声道導波管（口31+鼻23+副鼻腔10+梨状窩3）だけで日本語を喋る純JS仮想発声器官。カード上でそのまま声道を動かして聴けます。">
+<meta name="twitter:title" content="tokiko / KUDA v0.1.3 — 173KB, 0B-Weights Virtual Vocal Organ (Pure JS)">
+<meta name="twitter:description" content="0 bytes of recordings, no trained models. A pure JS virtual vocal organ speaking Japanese from a 4-branch Kelly-Lochbaum waveguide (oral 31 + nasal 23 + sinus 10 + piriform 3). Play and animate the vocal tract right on the card.">
 <meta name="twitter:image" content="https://poidowl.github.io/tokiko/assets/tokiko_square.jpg">
-<meta name="twitter:player" content="https://poidowl.github.io/tokiko/player.html?v=v0.1.2">
+<meta name="twitter:player" content="https://poidowl.github.io/tokiko/player.html?v=v0.1.3">
 <meta name="twitter:player:width" content="480">
 <meta name="twitter:player:height" content="480">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://poidowl.github.io/tokiko/">
-<meta property="og:title" content="tokiko / KUDA v0.1.2 — 68KB・重み0Bの仮想発声器官（純JS）">
-<meta property="og:description" content="録音0Byte・学習モデルなし。4分岐声道導波管だけで日本語を喋る純JS仮想発声器官。">
+<meta property="og:title" content="tokiko / KUDA v0.1.3 — 173KB, 0B-Weights Virtual Vocal Organ (Pure JS)">
+<meta property="og:description" content="0 bytes of recordings, no trained models. A pure JS virtual vocal organ speaking Japanese from a 4-branch vocal tract waveguide.">
 <meta property="og:image" content="https://poidowl.github.io/tokiko/assets/tokiko_square.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<title>tokiko / KUDA v0.1.2 — 仮想発声器官 | poidowl/tokiko</title>
+<title>tokiko / KUDA v0.1.3 — Virtual Vocal Organ | poidowl/tokiko</title>
 <style>
   :root {
     --bg: #080a0d;
@@ -37,7 +37,7 @@
     padding: 24px 14px 36px;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -48,7 +48,7 @@
     flex-direction: column;
     gap: 14px;
   }
-  .frame-shell {
+  .player-frame {
     width: 100%;
     aspect-ratio: 1 / 1;
     max-width: 480px;
@@ -57,12 +57,6 @@
     overflow: hidden;
     border: 1px solid var(--border);
     background: #0c0f12;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
-  }
-  .frame-shell iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
     display: block;
   }
   .actions {
@@ -112,65 +106,63 @@
   .ver-panel strong { color: var(--brass); }
   @media (max-width: 500px) {
     body { padding: 12px 8px 24px; }
-    .frame-shell { aspect-ratio: auto; height: 480px; }
+    .player-frame { aspect-ratio: auto; height: 480px; }
   }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="frame-shell">
-    <iframe id="playerFrame" src="./player.html?v=v0.1.2" title="tokiko / KUDA v0.1.2 正方形ライブプレイヤー"
-      allow="autoplay"
-      sandbox="allow-popups allow-same-origin allow-scripts allow-presentation"></iframe>
-  </div>
+  <iframe id="playerFrame" class="player-frame" src="./player.html?v=v0.1.3" title="tokiko / KUDA v0.1.3 Square Live Player"
+    allow="autoplay"
+    sandbox="allow-popups allow-same-origin allow-scripts allow-presentation"></iframe>
 
   <div class="actions">
-    <button id="wavOutBtn" class="btn" type="button">↓ WAV保存</button>
-    <button id="copyUrlBtn" class="btn primary" type="button">X投稿用URLをコピー</button>
-    <a class="btn" href="https://github.com/poidowl/tokiko" target="_blank" rel="noopener noreferrer">GitHub (68KB 純JS) ↗</a>
+    <button id="wavOutBtn" class="btn" type="button">Save WAV</button>
+    <button id="copyUrlBtn" class="btn primary" type="button">Copy X Share URL</button>
+    <a class="btn" href="https://github.com/poidowl/tokiko" target="_blank" rel="noopener noreferrer">GitHub (173KB Pure JS)</a>
   </div>
 
-  <section class="ver-panel" aria-label="バージョン情報">
+  <section class="ver-panel" aria-label="Version info">
     <div class="vh">
-      <span><strong>v0.1.2</strong> · Virtual Vocal Organ KUDA</span>
+      <span><strong>v0.1.3</strong> · Virtual Vocal Organ KUDA</span>
       <span>MIT · 0B Weights</span>
     </div>
-    <div>変更内容: ローマ字・英字入力対応 (konnichiwa / JavaScript等) ＋ 開けた瞬間自動発話 ＋ 息もれ/倍速(0.5x–2.0x)スライダ</div>
+    <div>Changes: New Zealand English (en-nz) + Japanese dual-language vocal tract synthesis + JA/EN-NZ toggle</div>
   </section>
 </main>
 <script>
-const playerFrame = document.getElementById("playerFrame");
-const wavOutBtn = document.getElementById("wavOutBtn");
+const player_frame_element = document.getElementById("playerFrame");
+const wav_output_button = document.getElementById("wavOutBtn");
+const copy_url_button = document.getElementById("copyUrlBtn");
 
-window.addEventListener("message", function (ev) {
-  if (!ev.data || ev.data.type !== "tokiko:wav" || !ev.data.wav) return;
-  if (playerFrame && ev.source !== playerFrame.contentWindow) return;
-  const blob = new Blob([ev.data.wav], { type: "audio/wav" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = ev.data.filename || "tokiko.wav";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  wavOutBtn.textContent = "✓ WAV保存しました";
-  setTimeout(() => { wavOutBtn.textContent = "↓ WAV保存"; }, 1800);
+window.addEventListener("message", function (message_event) {
+  if (!message_event.data || message_event.data.type !== "tokiko:wav" || !message_event.data.wav) return;
+  if (player_frame_element && message_event.source !== player_frame_element.contentWindow) return;
+  const wav_blob = new Blob([message_event.data.wav], { type: "audio/wav" });
+  const blob_url = URL.createObjectURL(wav_blob);
+  const download_anchor = document.createElement("a");
+  download_anchor.href = blob_url;
+  download_anchor.download = message_event.data.filename || "tokiko.wav";
+  document.body.appendChild(download_anchor);
+  download_anchor.click();
+  download_anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(blob_url), 1000);
+  wav_output_button.textContent = "WAV saved";
+  setTimeout(() => { wav_output_button.textContent = "Save WAV"; }, 1800);
 });
 
-wavOutBtn.addEventListener("click", function () {
-  if (playerFrame && playerFrame.contentWindow) {
-    playerFrame.contentWindow.postMessage({ type: "tokiko:getWav" }, "*");
+wav_output_button.addEventListener("click", function () {
+  if (player_frame_element && player_frame_element.contentWindow) {
+    player_frame_element.contentWindow.postMessage({ type: "tokiko:getWav" }, "*");
   }
 });
 
-document.getElementById("copyUrlBtn").addEventListener("click", function () {
-  const url = "https://poidowl.github.io/tokiko/";
-  const btn = this;
+copy_url_button.addEventListener("click", function () {
+  const share_url = "https://poidowl.github.io/tokiko/";
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => {
-      btn.textContent = "✓ コピーしました";
-      setTimeout(() => { btn.textContent = "X投稿用URLをコピー"; }, 2000);
+    navigator.clipboard.writeText(share_url).then(() => {
+      copy_url_button.textContent = "Copied";
+      setTimeout(() => { copy_url_button.textContent = "Copy X Share URL"; }, 2000);
     });
   }
 });

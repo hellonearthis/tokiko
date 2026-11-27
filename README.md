@@ -2,52 +2,53 @@
 
 **Virtual Vocal Organ — KUDA (`kuda.mjs`)**
 
-学習済み重み 0 バイト・外部依存 0・静的 `import` 0 の、単一ファイル純 JavaScript（約 68 KB）による **4 分岐ケリー・ロックバウム物理声道管** 日本語音声合成エンジンです。
+A single-file pure JavaScript (~68 KB) **4-branch Kelly–Lochbaum physical vocal tract** Japanese speech synthesis engine with 0 bytes of trained weights, 0 external dependencies, and 0 static `import` statements.
 
-Node.js / ブラウザの両方でそのまま動作し、発声器官の全ソースコードをローカル LLM のコンテキストに丸ごと収容できるサイズに保っています。
+It runs directly in both Node.js and browsers, and is kept compact enough for the entire vocal organ source code to fit inside a local LLM's context window.
 
-- **ライブデモ（X 正方形プレイヤーカード）**：[https://poidowl.github.io/tokiko/](https://poidowl.github.io/tokiko/) （再生成: `node tools/build_player.mjs`）
+- **Live Demo (X Square Player Card)**: [https://poidowl.github.io/tokiko/](https://poidowl.github.io/tokiko/) (regenerate with: `node tools/build_player.mjs`)
 
-## 特徴
+## Features
 
-- **0 バイト重み・0 依存・0 EQ**：録音サンプルもニューラル重みも持たず、物理モデルのみから波形を生成
-- **4 分岐声道デジタルウェーブガイド**（88.2 kHz 2 倍速散乱格子）
-  - 主声道管 `M=31`（L = 12.4 cm）
-  - 鼻腔管 `MN=23` ＋ 連続軟口蓋ゲート
-  - 閉端副鼻腔側枝 `MS=10`
-  - 梨状窩側枝 `MP=3`
-- **声門音源・空力乱流・日本語音韻規則**
-  - 声門流（Fant-LF 滑らかリターン相 ＋ 粘膜揺らぎ ＋ 後部声門間隙気息）
-  - 4 系統分離ダイポール乱流（歯茎歯擦・硬口蓋歯擦・場所別破裂音・声門気息）
-  - 日本語アクセント規則・助詞「は」→ワ・長音・狭母音無声化・決定論シード (`seed`)
+- **0-byte weights, 0 dependencies, 0 EQ**: Generates waveforms purely from physical modeling with no recorded samples or neural weights
+- **4-branch vocal tract digital waveguide** (88.2 kHz 2x oversampled scattering lattice)
+  - Main vocal tract `M=31` (L = 12.4 cm)
+  - Nasal tract `MN=23` + continuous velopharyngeal gate
+  - Closed-end paranasal sinus side branch `MS=10`
+  - Piriform fossa side branch `MP=3`
+- **Glottal source, aerodynamic turbulence, and Japanese phonological rules**
+  - Glottal flow (Fant-LF smooth return phase + mucosal micro-fluctuation + posterior glottal chink aspiration)
+  - 4-channel isolated dipole turbulence (alveolar sibilant, palatal sibilant, place-specific plosive burst, and glottal aspiration)
+  - Japanese pitch-accent rules, particle "ha" -> "wa", vowel lengthening, high-vowel devoicing, and deterministic RNG `seed`
 
-## クイックスタート
+## Quick Start
 
-### CLI（Node.js）
+### CLI (Node.js)
 
 ```bash
-node kuda.mjs -o out.wav "わたし、にほんご、ちょっとしゃべれます"
+# Japanese kana or Romaji input
+node kuda.mjs -o out.wav "watashi, nihongo, chotto shaberemasu"
 node kuda.mjs -o romaji.wav "konnichiwa, sekai! JavaScript de shabette ma-su!"
-node kuda.mjs --preset genki -o genki.wav "しじゅほ'ーしょー、げ'っと/す'っぞ！"
-node kuda.mjs --preset amae --sr 44100 -o amae.wav "おはよう、きょうは、いいてんきだね"
+node kuda.mjs --preset genki -o genki.wav "shijuho'o-sho-o, ge'tto/su'zzo!"
+node kuda.mjs --preset amae --sr 44100 -o amae.wav "ohayou, kyou wa, ii tenki da ne"
 ```
 
-### ESM（Node.js / ブラウザ共通）
+### ESM (Node.js & Browser)
 
 ```js
 import { synthKuda, KUDA_PRESETS } from "./kuda.mjs";
 
-const { wav, samples, sr } = synthKuda("だいじょうぶ、きっと、うまく、いくよ", {
+const { wav, samples, sr } = synthKuda("daijoubu, kitto, umaku, iku yo", {
   preset: "kawaii", // "kawaii" | "amae" | "genki"
   srOut: 24000,     // 24000 | 44100
-  seed: 2024,       // 同一テキスト＋同一シードでビット単位に再現
+  seed: 2024,       // Bit-exact reproducible output for identical text + seed
 });
 ```
 
-入力テキストはひらがな・カタカナ・ローマ字（Romaji）を受け付けます。`'` でアクセント核、`/` で句境界、読点 `、` で小休止を指定できます。
+Input text accepts Hiragana, Katakana, and Romaji. Use `'` to mark an accent nucleus, `/` for phrase boundaries, and commas (`,` or `、`) for short pauses.
 
-人間向けの物理背景・コード対応表・参考文献は [README4HUMAN.md](./README4HUMAN.md) にまとめています。
+Physical background, code-to-physics mappings, and academic references for human readers are documented in [README4HUMAN.md](./README4HUMAN.md).
 
-## ライセンス
+## License
 
 [MIT License](./LICENSE)
